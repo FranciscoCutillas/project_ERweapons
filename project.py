@@ -11,6 +11,16 @@ def menu():
         print("x    - 6. Salir                   x")
         print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
 
+def menu_busqueda():
+        print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
+        print("x          Menu Busqueda          x")
+        print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
+        print("x    - 1. Por nombre              x")
+        print("x    - 2. Por tipos               x")
+        print("x    - 3. Por escalado            x")
+        print("x    - 4. Volver                  x")
+        print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
+
 def print_arma(arma):
     print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
     print("Nombre: "+arma['Nombre'])
@@ -39,9 +49,58 @@ def insertar_arma(armas):
         print("Cerrando la aplicacion")
      
 
-def buscar_arma(armas, nombre):
+def busqueda_arma(armas):
+    action = ""
+    while not isinstance(action, int):
+        menu_busqueda()
+        action = input("Elige una opcion introduciendo su numero:")
+        try:
+            action = int(action)
+        except ValueError:
+            input("Debes introducir un valor numerico(press enter)")
+        else:
+            if action > 0 and action < 5:
+                if action == 1:
+                    buscar_nombre(armas)
+                if action == 2:
+                    buscar_tipo(armas)
+                if action == 3:
+                    buscar_escalado(armas)
+                if action == 4:
+                    main()
+            else:
+                action = ""
+                input("Debes introducir un valor nuemrico incluido en el menu(press enter)")
+
+
+def buscar_nombre(armas):
+    nombre = input("¿Introduce el nombre del arma que desees?")
     for arma in armas:
         if arma["Nombre"] == nombre:
+            print_arma(arma)
+    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
+    if nextAction == "Y":
+        main()
+    else:
+        print("Cerrando la aplicacion")
+
+
+def buscar_tipo(armas):
+    tipo = input("¿Introduce el tipo de arma que desees?")
+    for arma in armas:
+        if arma["Tipo"] == tipo:
+            print_arma(arma)
+    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
+    if nextAction == "Y":
+        main()
+    else:
+        print("Cerrando la aplicacion")
+
+
+def buscar_escalado(armas):
+    escalado = input("¿Introduce el escalado del arma que desees?")
+    for arma in armas:
+        if arma["Escalado"] == escalado:
             print_arma(arma)
     nextAction = input("¿Desea realizar otra operacion?(Y/N)")
     if nextAction == "Y":
@@ -122,8 +181,7 @@ def main():
                 if action == 1:
                     insertar_arma(armas)
                 if action == 2:
-                    nombre = input("¿Introduce el nombre del arma que desees?")
-                    buscar_arma(armas, nombre)
+                    busqueda_arma(armas)
                 if action == 3:
                     nombre = input("¿Introduce el nombre del arma a modificar?")
                     modificar_arma(armas, nombre)
