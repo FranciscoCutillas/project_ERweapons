@@ -77,6 +77,37 @@ def modificar_arma(armas, nombre):
     else:
         print("Cerrando la aplicacion")
 
+
+def eliminar_arma(armas, nombre):
+    for arma in armas:
+        if arma["Nombre"] == nombre:
+            print_arma(arma)
+            confirmacion = input("Estas seguro de que quieres eliminar este elemento?(Y/N)")
+            if confirmacion == "Y":
+                armas.remove(arma)
+                print("Elemento eliminado correctamente")
+            else:
+                print("Operacion cancelada")
+    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
+    if nextAction == "Y":
+        main()
+    else:
+        print("Cerrando la aplicacion")
+
+
+def monstrar_armas(armas):
+    if len(armas) == 0:
+        print("No hay armas en la lista")
+    else:
+        print("Mostrando todas las armas: "+str(len(armas)))
+        for arma in armas:
+            print_arma(arma)
+    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
+    if nextAction == "Y":
+        main()
+    else:
+        print("Cerrando la aplicacion")
+
 def main():
     action = ""
     while not isinstance(action, int):
@@ -90,16 +121,21 @@ def main():
             if action > 0 and action < 7:
                 if action == 1:
                     insertar_arma(armas)
-                    
                 if action == 2:
                     nombre = input("¿Introduce el nombre del arma que desees?")
                     buscar_arma(armas, nombre)
                 if action == 3:
                     nombre = input("¿Introduce el nombre del arma a modificar?")
                     modificar_arma(armas, nombre)
+                if action == 4:
+                    nombre = input("¿Introduce el nombre del arma a eliminar?")
+                    eliminar_arma(armas, nombre)
+                if action == 5:
+                    monstrar_armas(armas)
+                if action == 6:
+                    print("Cerrando la aplicacion")
             else:
                 action = ""
                 input("Debes introducir un valor nuemrico incluido en el menu(press enter)")
-  
-
+    
 main()
