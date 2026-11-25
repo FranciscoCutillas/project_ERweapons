@@ -11,6 +11,15 @@ def menu():
         print("x    - 6. Salir                   x")
         print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
 
+def print_arma(arma):
+    print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
+    print("Nombre: "+arma['Nombre'])
+    print("Tipo: "+arma['Tipo'])
+    print("Daño: "+str(arma['Daño']))
+    print("Escalado: "+arma['Escalado'])
+    print("Ubicacion: "+arma['Ubicacion'])
+    print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
+
 # Funcion para insertar armas en la lista de armas 
 def insertar_arma(armas):
     # El programa le pide al usuario que introduzca todos los atributos para generar el elemento arma
@@ -33,13 +42,35 @@ def insertar_arma(armas):
 def buscar_arma(armas, nombre):
     for arma in armas:
         if arma["Nombre"] == nombre:
-                print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
-                print("Nombre: "+arma['Nombre'])
-                print("Tipo: "+arma['Tipo'])
-                print("Daño: "+str(arma['Daño']))
-                print("Escalado: "+arma['Escalado'])
-                print("Ubicacion: "+arma['Ubicacion'])
-                print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
+            print_arma(arma)
+    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
+    if nextAction == "Y":
+        main()
+    else:
+        print("Cerrando la aplicacion")
+
+
+def modificar_arma(armas, nombre):
+    for arma in armas:
+        if arma["Nombre"] == nombre:
+            print_arma(arma)
+            print("Introduce los nuevos valores, si no quieres modificar un valor dejalo en blanco y un creo en el daño")
+            nuevo_tipo = input("Insertar nuevo tipo de arma:")
+            if not nuevo_tipo == "":
+                arma["Tipo"] = nuevo_tipo
+            nuevo_daño = int(input("Insertar nuevo daño:"))
+            if not nuevo_daño == 0:
+                arma["Daño"] = nuevo_daño   
+            nuevo_escalado = input("Insertar nuevo escalado:")
+            if not nuevo_escalado == "":
+                arma["Escalado"] = nuevo_escalado  
+            nueva_ubicacion = input("Insertar nueva ubicacion:")
+            if not nueva_ubicacion == "":
+                arma["Ubicacion"] = nueva_ubicacion
+            resultado = input("Elemento modificado correctamente, deseas ver el resultado?(Y/N)")
+            if resultado == "Y":
+                print_arma(arma)
+
     nextAction = input("¿Desea realizar otra operacion?(Y/N)")
     if nextAction == "Y":
         main()
@@ -63,7 +94,7 @@ def main():
                 if action == 2:
                     nombre = input("¿Introduce el nombre del arma que desees?")
                     buscar_arma(armas, nombre)
-                if action == 2:
+                if action == 3:
                     nombre = input("¿Introduce el nombre del arma a modificar?")
                     modificar_arma(armas, nombre)
             else:
