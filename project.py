@@ -1,5 +1,11 @@
-# Instanciamos el diccionario
+# Instanciamos el diccionario y añade algunos objetos
 armas = dict()
+armas["Colmillo"] = {"Tipo":"Espadon curvo", "Daño":"120", "Escalado":"Destreza", "Ubicacion":"Necrolimbo Darriwil"}
+armas["Daga"] = {"Tipo":"Daga", "Daño":"60", "Escalado":"Destreza", "Ubicacion":"Velo tormentoso"}
+armas["Espadon"] = {"Tipo":"Espadon colosal", "Daño":"150", "Escalado":"Fuerza", "Ubicacion":"Entrada a Caelid"}
+armas["Velo lunar"] = {"Tipo":"Katana", "Daño":"120", "Escalado":"Inteligencia", "Ubicacion":"Liurnia"}
+armas["Espadon dorado"] = {"Tipo":"Espadon", "Daño":"110", "Escalado":"Fe", "Ubicacion":"Leyndell"}
+armas["Aplasta gigantes"] = {"Tipo":"Arma colosal", "Daño":"180", "Escalado":"Fuerza", "Ubicacion":"Meseta de altus"}
 
 # Funcion para imprimir el menu de opciones de la aplicacion 
 def menu():
@@ -50,7 +56,6 @@ def insertar_arma(armas):
         daño: daño del arma que debe ser numero entero
         escalado: atributo con el escala el arma 
         ubicacion: ubicacion en la que se encuetra el arma
-        nextAction: variable para volver al menu principal
 
     Returns:
         Un objeto arma dentro del diccionario con la clave y los atributos todos validados
@@ -106,13 +111,6 @@ def insertar_arma(armas):
     # Registro de los datos del arma en el diccionario   
     armas[nombre] = {"Tipo":tipo, "Daño":daño, "Escalado":escalado, "Ubicacion":ubicacion}
     print("Elemento introducido correctamente")
-
-    # Continuar la ejecucion o cerrar
-    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
-    if nextAction == "Y":
-        main()
-    else:
-        print("Cerrando la aplicacion")
      
 # Funcion para general de buscar armas
 def busqueda_arma(armas):
@@ -134,10 +132,10 @@ def busqueda_arma(armas):
         menu_busqueda()
         try:
             action = int(input("Elige una opcion introduciendo su numero:"))
-            if action < 1 and action > 4:
-                input("Debes introducir un valor nuemrico incluido en el menu(press enter)")
+            if action > 0 and action < 5:
+                validar = True 
             else:
-                validar = True
+                input("Debes introducir un valor nuemrico incluido en el menu(press enter)")
 
         except ValueError:
             input("Debes introducir un valor numerico(press enter)")
@@ -150,7 +148,7 @@ def busqueda_arma(armas):
     elif action == 3:
         buscar_escalado(armas)
     elif action == 4:
-        main()
+        return
 
 # Funcion para buscar por nombre del arma
 def buscar_nombre(armas):
@@ -160,7 +158,6 @@ def buscar_nombre(armas):
         armas: diccionario de armas
         nombre: variable por la que buscar en el diccionario
         print_arma: funcion para imprimir los datos del arma con un formato
-        nextAction: variable para volver al menu principal
 
     Returns:
         busca un arma segun el nombre introducido y la devuelve por la funcion print_arma
@@ -174,13 +171,6 @@ def buscar_nombre(armas):
     else:
         print("Arma no encontrada")
 
-    # Continuar o detener la ejecucion 
-    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
-    if nextAction == "Y":
-        main()
-    else:
-        print("Cerrando la aplicacion")
-
 # Funcion para buscar por tipo del arma
 def buscar_tipo(armas):
     """ Busca una arma por su tipo
@@ -189,7 +179,6 @@ def buscar_tipo(armas):
         armas: diccionario de armas
         tipo: variable por la que buscar en el diccionario
         print_arma: funcion para imprimir los datos del arma con un formato
-        nextAction: variable para volver al menu principal
 
     Returns:
         busca un arma segun el tipo introducido y la devuelve por la funcion print_arma
@@ -206,13 +195,6 @@ def buscar_tipo(armas):
     if not coincidencia:
         print("No se ha encontrado ningun arma de ese tipo")
 
-    # Continuar o detener el programa
-    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
-    if nextAction == "Y":
-        main()
-    else:
-        print("Cerrando la aplicacion")
-
 # Funcion para buscar por escalado del arma
 def buscar_escalado(armas):
     """ Busca una arma por su escalado
@@ -221,7 +203,6 @@ def buscar_escalado(armas):
         armas: diccionario de armas
         escalado: variable por la que buscar en el diccionario
         print_arma: funcion para imprimir los datos del arma con un formato
-        nextAction: variable para volver al menu principal
 
     Returns:
         busca un arma segun el escalado introducido y la devuelve por la funcion print_arma
@@ -237,13 +218,6 @@ def buscar_escalado(armas):
             coincidencia = True
     if not coincidencia:
         print("No se ha encontrado ningun arma con ese escalado")
-
-    # Continuar o detener la ejecucion
-    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
-    if nextAction == "Y":
-        main()
-    else:
-        print("Cerrando la aplicacion")
  
 # Funcion para modificar los datos de un arma
 def modificar_arma(armas, nombre):
@@ -260,7 +234,6 @@ def modificar_arma(armas, nombre):
         nuevo_ubicacion:  variable para la ubicacion modificada del arma
         print_arma: funcion para imprimir los datos del arma con un formato
         resultado: variable para mostrar el resultado de la modificacion
-        nextAction: variable para volver al menu principal
 
     Returns:
         busca un arma por su nombre y la modifica preguntandole los nuevo atributos al usuario
@@ -273,7 +246,7 @@ def modificar_arma(armas, nombre):
 
     # Modificacion de los atributos del arma y validacion
     arma = armas[nombre]
-    print_arma(arma)
+    print_arma(nombre, arma)
     print("Introduce los nuevos valores, si no quieres modificar un valor dejalo en blanco y un creo en el daño")
     
     nuevo_tipo = input("Insertar nuevo tipo de a1rma:")
@@ -305,14 +278,7 @@ def modificar_arma(armas, nombre):
 
     resultado = input("Elemento modificado correctamente, deseas ver el resultado?(Y/N)")
     if resultado == "Y":
-        print_arma(arma)
-
-    # Continuar o detener la ejecucion
-    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
-    if nextAction == "Y":
-        main()
-    else:
-        print("Cerrando la aplicacion")
+        print_arma(nombre, arma)
 
 # Funcion para eliminar armas
 def eliminar_arma(armas, nombre):
@@ -324,7 +290,6 @@ def eliminar_arma(armas, nombre):
         arma: arma seleccionada
         print_arma: funcion para imprimir los datos del arma con un formato
         confirmacion: variable para confirmar la eliminacion o cancelarla
-        nextAction: variable para volver al menu principal
 
     Returns:
         busca arma por su nombre y la elimina del diccionario
@@ -337,20 +302,13 @@ def eliminar_arma(armas, nombre):
 
     # Confirmar la eliminacion y eliminar
     arma = armas[nombre]
-    print_arma(arma)  
+    print_arma(nombre, arma)  
     confirmacion = input("Estas seguro de que quieres eliminar este elemento?(Y/N)")
     if confirmacion == "Y":
-        armas.remove(arma)
+        del armas[nombre]
         print("Elemento eliminado correctamente")
     else:
         print("Operacion cancelada")
-
-    # Continuar o detener ejecucion
-    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
-    if nextAction == "Y":
-        main()
-    else:
-        print("Cerrando la aplicacion")
 
 # Funcion para mostrar listado de todas las armas
 def mostrar_armas(armas):
@@ -361,7 +319,6 @@ def mostrar_armas(armas):
         nombre: nombre del arma 
         arma: cada arma individualmente
         print_arma: funcion para imprimir los datos del arma con un formato
-        nextAction: variable para volver al menu principal
 
     Returns:
         imprime un listado de todas las armas
@@ -375,13 +332,6 @@ def mostrar_armas(armas):
         for nombre, arma in armas.items():
             print_arma(nombre, arma) 
 
-    # Continuar o detener la ejecucion
-    nextAction = input("¿Desea realizar otra operacion?(Y/N)")
-    if nextAction == "Y":
-        main()
-    else:
-        print("Cerrando la aplicacion")
-
 # Funcion main para selecionar la opcion del menu
 def main():
     """ Imprimir el menu y elegir una opcion
@@ -394,33 +344,32 @@ def main():
     """
 
     # Imprimir menu, preguntar la opcion y llamar a su funcion
-    action = ""
-    while not isinstance(action, int):
+    salir = False
+    while not salir:
         menu()
-        action = input("Elige una opcion introduciendo su numero:")
+        
         try:
-            action = int(action)
+            action = int(input("Elige una opcion introduciendo su numero:"))
+            if action == 1:
+                insertar_arma(armas)
+            elif action == 2:
+                busqueda_arma(armas)
+            elif action == 3:
+                nombre = input("¿Introduce el nombre del arma a modificar?")
+                modificar_arma(armas, nombre)
+            elif action == 4:
+                nombre = input("¿Introduce el nombre del arma a eliminar?")
+                eliminar_arma(armas, nombre)
+            elif action == 5:
+                mostrar_armas(armas)
+            elif action == 6:
+                salir = True   
+            else:
+                input("Debes introducir un valor nuemrico incluido en el menu(press enter)")
         except ValueError:
             input("Debes introducir un valor numerico(press enter)")
-        else:
-            if action > 0 and action < 7:
-                if action == 1:
-                    insertar_arma(armas)
-                if action == 2:
-                    busqueda_arma(armas)
-                if action == 3:
-                    nombre = input("¿Introduce el nombre del arma a modificar?")
-                    modificar_arma(armas, nombre)
-                if action == 4:
-                    nombre = input("¿Introduce el nombre del arma a eliminar?")
-                    eliminar_arma(armas, nombre)
-                if action == 5:
-                    mostrar_armas(armas)
-                if action == 6:
-                    print("Cerrando la aplicacion")
-            else:
-                action = ""
-                input("Debes introducir un valor nuemrico incluido en el menu(press enter)")
+            
+    print("Cerrando la aplicacion")      
 
 
 # Llamada a la funcion main 
