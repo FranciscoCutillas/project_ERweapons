@@ -1,5 +1,9 @@
-armas = list()
+# Instanciamos el diccionario
+armas = dict()
+
+# Funcion para imprimir el menu de opciones de la aplicacion 
 def menu():
+        """ Imprime el menu principal"""
         print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
         print("x           Menu Armas            x")
         print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
@@ -11,7 +15,9 @@ def menu():
         print("x    - 6. Salir                   x")
         print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
 
+# Funcion para imprimir el menu de opciones de busqueda
 def menu_busqueda():
+        """ Imprime el menu de busqueda"""
         print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
         print("x          Menu Busqueda          x")
         print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
@@ -21,92 +27,209 @@ def menu_busqueda():
         print("x    - 4. Volver                  x")
         print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
 
-def print_arma(arma):
+# Funcion para imprimir cada arma con un formato global
+def print_arma(nombre, arma):
+    """ Imprime cada arma con un formato """
     print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
-    print("Nombre: "+arma['Nombre'])
-    print("Tipo: "+arma['Tipo'])
-    print("Daño: "+str(arma['Daño']))
-    print("Escalado: "+arma['Escalado'])
-    print("Ubicacion: "+arma['Ubicacion'])
+    print("Nombre: "+ nombre)
+    print("Tipo: "+ arma['Tipo'])
+    print("Daño: "+ str(arma['Daño']))
+    print("Escalado: "+ arma['Escalado'])
+    print("Ubicacion: "+ arma['Ubicacion'])
     print("x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x")
 
-# Funcion para insertar armas en la lista de armas 
+# Funcion para insertar armas en el diccionario de armas 
 def insertar_arma(armas):
-    # El programa le pide al usuario que introduzca todos los atributos para generar el elemento arma
-    nombre = input("Insertar nombre de arma:")
-    tipo = input("Insertar tipo de arma:")
-    daño = int(input("Insertar daño:"))
-    escalado = input("Insertar escalado:")
-    ubicacion = input("Insertar ubicacion:")
-    # Crea el objeto arma
-    arma = {"Nombre":nombre, "Tipo":tipo, "Daño":daño, "Escalado":escalado, "Ubicacion":ubicacion}
-    armas.append(arma)
+    """ Inserta armas en el diccionario
+
+    Args:
+        validar: variable que uso para los bucles de validacion
+        armas: diccionario ya instanciado donde introducir armas
+        nombre: nombre del arma y clave
+        tipo: tipo de arma encuestion  
+        daño: daño del arma que debe ser numero entero
+        escalado: atributo con el escala el arma 
+        ubicacion: ubicacion en la que se encuetra el arma
+        nextAction: variable para volver al menu principal
+
+    Returns:
+        Un objeto arma dentro del diccionario con la clave y los atributos todos validados
+    """
+    validar = False
+
+    while not validar:
+        nombre = input("Insertar nombre de arma:")
+        if not nombre:
+            print("El nombre no puede estar vacio")
+        elif nombre in armas:
+            print("Ya existe un arma con ese nombre")
+        else:
+            validar = True
+    validar = False
+
+    while not validar:
+        tipo = input("Insertar tipo de arma:")
+        if not tipo:
+            print("El tipo no puede estar vacio")
+        else:
+            validar = True
+    validar = False
+
+    while not validar:
+        try:
+            daño = int(input("Insertar daño:"))
+            if daño <= 0:
+                print("El daño no puede ser negativo, ni cero")
+            else:
+                validar = True
+        except ValueError:
+            print("El daño debe ser un numero entero")
+    validar = False
+
+    while not validar:     
+        escalado = input("Insertar escalado:")
+        if not escalado:
+            print("El escalado no puede estar vacio")
+        else:
+            validar = True
+    validar = False
+
+    while not validar:
+        ubicacion = input("Insertar ubicacion:")
+        if not ubicacion:
+            print("La ubicacion no puede estar vacia")
+        else: 
+            validar = True
+
+  
+    armas[nombre] = {"Tipo":tipo, "Daño":daño, "Escalado":escalado, "Ubicacion":ubicacion}
     print("Elemento introducido correctamente")
+    
     nextAction = input("¿Desea realizar otra operacion?(Y/N)")
     if nextAction == "Y":
         main()
     else:
         print("Cerrando la aplicacion")
      
-
+# Funcion para general de buscar armas
 def busqueda_arma(armas):
-    action = ""
-    while not isinstance(action, int):
+    """Criterio de busqueda
+
+    Args:
+        armas: diccionario ya instanciado
+        menu: llamada a la funcion que imprime el menu de busqueda
+        validar: variable que uso para el bucle de validar la variable action
+        action: variable para seleccionar la opcion del menu de busqueda
+
+    Returns:
+        llama a una segunda funcion para buscar en funcion de la opcion elegida
+    """
+    validar = False
+    while not validar:
         menu_busqueda()
-        action = input("Elige una opcion introduciendo su numero:")
         try:
-            action = int(action)
+            action = int(input("Elige una opcion introduciendo su numero:"))
+            if action < 1 and action > 4:
+                input("Debes introducir un valor nuemrico incluido en el menu(press enter)")
+            else:
+                validar = True
+
         except ValueError:
             input("Debes introducir un valor numerico(press enter)")
-        else:
-            if action > 0 and action < 5:
-                if action == 1:
-                    buscar_nombre(armas)
-                if action == 2:
-                    buscar_tipo(armas)
-                if action == 3:
-                    buscar_escalado(armas)
-                if action == 4:
-                    main()
-            else:
-                action = ""
-                input("Debes introducir un valor nuemrico incluido en el menu(press enter)")
+     
+    if action == 1:
+        buscar_nombre(armas)
+    elif action == 2:
+        buscar_tipo(armas)
+    elif action == 3:
+        buscar_escalado(armas)
+    elif action == 4:
+        main()
 
-
+# Funcion para buscar por nombre del arma
 def buscar_nombre(armas):
+    """ Busca una arma por su nombre
+
+    Args:
+        armas: diccionario de armas
+        nombre: variable por la que buscar en el diccionario
+        print_arma: funcion para imprimir los datos del arma con un formato
+        nextAction: variable para volver al menu principal
+
+    Returns:
+        busca un arma segun el nombre introducido y la devuelve por la funcion print_arma
+    """
     nombre = input("¿Introduce el nombre del arma que desees?")
-    for arma in armas:
-        if arma["Nombre"] == nombre:
-            print_arma(arma)
+
+    if nombre in armas:
+        print_arma(nombre, armas[nombre])
+    else:
+        print("Arma no encontrada")
+    
     nextAction = input("¿Desea realizar otra operacion?(Y/N)")
     if nextAction == "Y":
         main()
     else:
         print("Cerrando la aplicacion")
 
-
+# Funcion para buscar por tipo del arma
 def buscar_tipo(armas):
+    """ Busca una arma por su tipo
+
+    Args:
+        armas: diccionario de armas
+        tipo: variable por la que buscar en el diccionario
+        print_arma: funcion para imprimir los datos del arma con un formato
+        nextAction: variable para volver al menu principal
+
+    Returns:
+        busca un arma segun el tipo introducido y la devuelve por la funcion print_arma
+    """
+    coincidencia = False
+
     tipo = input("¿Introduce el tipo de arma que desees?")
-    for arma in armas:
-        if arma["Tipo"] == tipo:
-            print_arma(arma)
+    for nombre, arma in armas.items():
+        if arma["Tipo"].lower() == tipo.lower():
+            print_arma(nombre, arma)
+            coincidencia = True
+    if not coincidencia:
+        print("No se ha encontrado ningun arma de ese tipo")
+
     nextAction = input("¿Desea realizar otra operacion?(Y/N)")
     if nextAction == "Y":
         main()
     else:
         print("Cerrando la aplicacion")
 
-
+# Funcion para buscar por escalado del arma
 def buscar_escalado(armas):
+    """ Busca una arma por su escalado
+
+    Args:
+        armas: diccionario de armas
+        escalado: variable por la que buscar en el diccionario
+        print_arma: funcion para imprimir los datos del arma con un formato
+        nextAction: variable para volver al menu principal
+
+    Returns:
+        busca un arma segun el escalado introducido y la devuelve por la funcion print_arma
+    """
+    coincidencia = False
+
     escalado = input("¿Introduce el escalado del arma que desees?")
-    for arma in armas:
-        if arma["Escalado"] == escalado:
-            print_arma(arma)
+    for nombre, arma in armas.items():
+        if arma["Escalado"].lower() == escalado.lower():
+            print_arma(nombre, arma)
+            coincidencia = True
+    if not coincidencia:
+        print("No se ha encontrado ningun arma con ese escalado")
+
     nextAction = input("¿Desea realizar otra operacion?(Y/N)")
     if nextAction == "Y":
         main()
     else:
         print("Cerrando la aplicacion")
+ 
 
 
 def modificar_arma(armas, nombre):
@@ -114,7 +237,7 @@ def modificar_arma(armas, nombre):
         if arma["Nombre"] == nombre:
             print_arma(arma)
             print("Introduce los nuevos valores, si no quieres modificar un valor dejalo en blanco y un creo en el daño")
-            nuevo_tipo = input("Insertar nuevo tipo de arma:")
+            nuevo_tipo = input("Insertar nuevo tipo de a1rma:")
             if not nuevo_tipo == "":
                 arma["Tipo"] = nuevo_tipo
             nuevo_daño = int(input("Insertar nuevo daño:"))
